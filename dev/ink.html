@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ink</title>
+<style>
+  html,body{margin:0;height:100%;background:#1b1917;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+  #hud{position:fixed;left:8px;bottom:8px;font:11px/1.4 ui-monospace,monospace;color:#d8301c;background:#f0e6d2cc;padding:3px 6px;white-space:pre}
+  #nav{position:fixed;left:8px;top:8px;font:11px ui-monospace,monospace}
+  #nav a{color:#7a1a10;margin-right:8px}
+  .shot #hud,.shot #nav{display:none}
+</style>
+<canvas id="c"></canvas><div id="nav"></div><div id="hud"></div>
+<script type="module" src="./ink.ts"></script>
+</html>
