@@ -1,0 +1,13 @@
+.git
+.shots
+.env*
+node_modules
+dist
+dev
+docs
+tests
+*.log
+.DS_Store
+.wrangler
+wrangler.jsonc
+hosting

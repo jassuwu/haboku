@@ -1,0 +1,44 @@
+# See docs/DEPLOY.md. Pick your own app name; it becomes <name>.fly.dev.
+app = "haboku"
+
+# Mumbai (bom) is no longer on Fly's region list. Singapore is the closest one that stays
+# after the 2027 consolidation. `fly platform regions` shows what you can use today.
+primary_region = "sin"
+
+kill_signal = "SIGTERM"
+kill_timeout = 5
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Sleeps when nobody plays, wakes on the next visit (a couple of seconds).
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    # One player is one connection.
+    type = "connections"
+    soft_limit = 400
+    hard_limit = 600
+
+  [[http_service.checks]]
+    grace_period = "5s"
+    interval = "30s"
+    timeout = "3s"
+    method = "GET"
+    path = "/api/health"
+
+[deploy]
+  # Rooms live in memory on one machine, so there is nothing to roll over to.
+  strategy = "immediate"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
