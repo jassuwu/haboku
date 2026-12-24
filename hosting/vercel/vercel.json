@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "https://haboku.haboku.workers.dev/" },
+    { "source": "/:path*", "destination": "https://haboku.haboku.workers.dev/:path*" }
+  ]
+}
