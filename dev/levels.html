@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>haboku / levels</title>
+<style>
+  body { margin: 0; background: #ddd2ba; font: 13px/1.4 ui-monospace, Menlo, monospace; color: #17130f; }
+  nav { padding: 8px 12px; } nav a { color: inherit; margin-right: 12px; }
+  #grid { display: grid; gap: 10px; padding: 10px; }
+  figure { margin: 0; } figcaption { padding: 2px 4px; }
+  canvas { display: block; background: #f0e6d2; width: 100%; }
+</style>
+</head>
+<body>
+<nav><a href="?view=sheet">sheet</a><a href="?view=sheet&plain=1">plain</a><a href="?view=anim">motion</a><a href="?view=kanji">kanji</a></nav>
+<div id="grid"></div>
+<script type="module" src="./levels.ts"></script>
+</body>
+</html>
