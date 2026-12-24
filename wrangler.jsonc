@@ -1,0 +1,24 @@
+{
+  // Free hosting on Cloudflare: `bun run deploy`. See docs/DEPLOY.md.
+  "name": "haboku", // becomes haboku.<your-subdomain>.workers.dev
+  "main": "src/cloud/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    // Everything else is served without waking any code, which is free and unmetered.
+    "run_worker_first": ["/", "/r/*", "/ws", "/api/*"]
+  },
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Desk"] }],
+  "vars": {
+    // Rooms live here. apac-se is Singapore, the closest to India that can hold them. Others:
+    // https://developers.cloudflare.com/durable-objects/reference/data-location/
+    "REGION": "apac-se",
+    // The address people see. Vercel passes it on to us, see hosting/vercel and docs/DEPLOY.md.
+    "HOME": "haboku.jass.gg"
+  }
+}
