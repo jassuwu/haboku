@@ -83,7 +83,7 @@ bun run start      # http://localhost:8787
 
 **netcode.** one simulation in typescript, 60 ticks a second. the server runs it, your browser runs it, the bots run it. your browser guesses ahead so your own fighter never waits, and when the server disagrees it rewinds and plays your inputs again.
 
-**hosting.** a cloudflare worker with one durable object that holds every room. the free plan charges for messages coming in, so two ticks of buttons go in one packet and someone standing still sends almost nothing.
+**hosting.** a cloudflare worker with one durable object that holds every room. the free plan counts messages coming in, so two ticks of buttons go in one packet and someone standing still sends almost nothing.
 
 **sound.** the music is a score written as text patterns, played by a synth taiko, shamisen, shakuhachi and koto. it follows the fight and changes on the bar. the hits and the old man shouting are recordings made with [elevenlabs](https://elevenlabs.io).
 
