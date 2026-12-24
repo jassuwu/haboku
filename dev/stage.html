@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>stage</title>
+    <style>
+      @font-face { font-family: 'Yuji Syuku'; src: url('/fonts/yuji-syuku.woff2') format('woff2'); }
+      @font-face { font-family: 'Yuji Boku'; src: url('/fonts/yuji-boku.woff2') format('woff2'); }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #d9cfba; }
+      canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+      #log { position: fixed; left: 8px; bottom: 6px; font: 11px ui-monospace, monospace; color: #0008; z-index: 9; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="log"></div>
+    <script type="module" src="/dev/stage.ts"></script>
+  </body>
+</html>
