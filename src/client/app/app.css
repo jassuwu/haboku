@@ -1,0 +1,100 @@
+.app-labels {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.app-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 500 14px/1 var(--font-latin, serif);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.35s;
+  will-change: transform;
+  text-shadow: 0 0 4px #f0e6d2, 0 0 4px #f0e6d2, 0 0 8px #f0e6d2;
+}
+.app-tag.on {
+  opacity: 1;
+}
+.app-caption {
+  position: absolute;
+  left: max(28px, env(safe-area-inset-left));
+  bottom: max(26px, env(safe-area-inset-bottom));
+  color: #17130f;
+  font-family: var(--font-latin, serif);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.app-caption.on {
+  opacity: 1;
+  transform: none;
+  /* Not before the old page is out of the way. */
+  transition-delay: 0.55s;
+}
+.app-caption b {
+  font-size: 30px;
+  font-weight: 500;
+  margin-right: 12px;
+}
+.app-caption i {
+  font-size: 17px;
+  font-style: normal;
+  color: #5b5044;
+}
+.app-caption p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #3a3128;
+}
+.app-caption p span {
+  display: block;
+}
+.app-note {
+  position: absolute;
+  left: 50%;
+  bottom: max(30px, env(safe-area-inset-bottom));
+  margin: 0;
+  max-width: 80vw;
+  transform: translate(-50%, 6px);
+  color: #17130f;
+  font: 400 24px/1.25 var(--font-latin, serif);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  padding: 0.3em 1.6em 0.35em;
+  /* A breath of bare paper behind the words: strokes run through here. */
+  background: radial-gradient(closest-side, rgba(240, 230, 210, 0.96) 55%, rgba(240, 230, 210, 0));
+}
+.app-note.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* In a tall window the foot of the screen is dark desk, not paper. */
+@media (max-aspect-ratio: 1/1) {
+  .app-caption, .app-caption p { color: #e9dfcb; }
+  .app-caption i { color: #a89c88; }
+}
+/* In a wide one it lies half on each, so it takes some paper along. */
+@media (min-aspect-ratio: 19/10) {
+  .app-caption { text-shadow: 1.5px 0 #f0e6d2, -1.5px 0 #f0e6d2, 0 1.5px #f0e6d2, 0 -1.5px #f0e6d2, 0 0 5px #f0e6d2, 0 0 9px #f0e6d2; }
+}
+/* Beside the left stick, not under it. */
+@media (orientation: landscape) and (pointer: coarse) {
+  .app-caption { left: calc(134px + env(safe-area-inset-left)); }
+}
+/* Upright phones keep their pads at the foot. */
+@media (orientation: portrait) and (pointer: coarse) {
+  .app-note { bottom: 19rem; font-size: 20px; }
+  .app-caption { bottom: calc(190px + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 480px) {
+  .app-note { font-size: 19px; bottom: max(14px, env(safe-area-inset-bottom)); }
+  .app-caption b { font-size: 22px; }
+  .app-caption p { display: none; }
+}
