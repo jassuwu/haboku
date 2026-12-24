@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HABOKU soundboard</title>
+<style>
+  :root { --paper: #f0e6d2; --ink: #17130f; --red: #c8301c; --wash: #17130f22; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px clamp(16px, 4vw, 56px) 80px; background: var(--paper); color: var(--ink); font: 15px/1.4 "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif; }
+  header { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: end; border-bottom: 3px solid var(--ink); padding-bottom: 16px; }
+  h1 { font-size: 44px; line-height: 1; margin: 0; letter-spacing: .04em; }
+  h1 small { font-size: 15px; letter-spacing: 0; margin-left: 8px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; }
+  h2 span { font-weight: normal; opacity: .6; font-size: 14px; margin-left: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  button { font: inherit; color: inherit; background: none; border: 1.5px solid var(--ink); border-radius: 2px; padding: 6px 9px; text-align: left; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  button:hover { background: var(--wash); }
+  button:active, button.on { background: var(--ink); color: var(--paper); }
+  button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  button canvas { display: block; width: 100%; height: 26px; margin-top: 4px; }
+  button i { float: right; font-style: normal; font-size: 12px; opacity: .6; }
+  button.file { border-color: var(--red); }
+  label { display: grid; grid-template-columns: 62px 120px; align-items: center; font-size: 14px; }
+  input { accent-color: var(--ink); }
+  #desk { display: grid; gap: 2px; }
+  #scope { width: 300px; height: 76px; border: 1.5px solid var(--ink); }
+  #state { font-size: 14px; font-variant-numeric: tabular-nums; min-width: 230px; white-space: pre-line; }
+  .music .grid button { padding: 12px; font-size: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>破墨<small>soundboard</small></h1>
+  <div id="desk"></div>
+  <canvas id="scope" width="600" height="152"></canvas>
+  <div id="state">Loading…</div>
+</header>
+<section class="music"><h2>Music<span>changes on the next bar line, with a fill</span></h2><div class="grid" id="music"></div></section>
+<section><h2>Scenes</h2><div class="grid" id="scenes"></div></section>
+<div id="groups"></div>
+<section><h2>Announcer<span>percussion until a voice is recorded</span></h2><div class="grid" id="voice"></div></section>
+<script type="module" src="./audio.ts"></script>
+</body>
+</html>
